@@ -3,7 +3,7 @@
 * Genera un tag en el repo Git.
 * Sube los últimos cambios a github.
 * Publica el artefacto en Bintray
-* Dispara el deploy automático a Heroku
+* Deja los commits listos para pushear
 
 ## Pasos
 
