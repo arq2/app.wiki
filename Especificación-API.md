@@ -31,7 +31,6 @@ paging: {
 
 #### GET shops
 
-* Endpoint: `/shops`
 * Parámetros:
   * Parámetros de paginación
 
@@ -56,5 +55,33 @@ GET /shops?offset=2&limit=3
   }
 }
 ```
+
+#### POST shops
+
+* Parámetros:
+  * (obligatorio) `name`
+  * (obligatorio) `location`
+  * (opcional) `address`
+  * (opcional) `latitude`
+  * (opcional) `longitude`
+
+##### Ejemplo:
+
+* Request: `POST /shops`
+* Request body:
+```
+{
+   "name": "Coto Avellaneda",
+   "location": "Avellaneda",
+   "address": "Av. Italia 300",
+   "latitude": "-34.664883",
+   "longitude": "-58.362313"
+}
+```
+* Response:
+  * Body: `{}`
+  * Status: `201 Created`
+  * Headers:
+    * `Location: http://localhost:8080/api/v1/shops/5734683d566350569372bb8b`
 
 ### Found Prices
