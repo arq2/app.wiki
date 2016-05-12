@@ -36,9 +36,12 @@ paging: {
 
 ##### Ejemplo:
 
+* Request: `GET /shops?offset=2&limit=3`
+* Request body: `{}`
+* Response:
+  * Status: `200 OK`
+  * Body:
 ```
-GET /shops?offset=2&limit=3
-
 {
   "items": [
     {
