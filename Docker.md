@@ -25,8 +25,10 @@ docker build -t arq2ag/mirar-para-cuidar --build-arg appversion=0.0.3 .
 #### Ejecución
 
 ```
-docker run -i -p 8080:8080 -t arq2ag/mirar-para-cuidar /bin/bash
+docker run -i -p 8080:8080 --net=host -t arq2ag/mirar-para-cuidar /bin/bash
 ```
+
+(lo de `--net=host` no es recomendado pero estamos teniendo este problema: https://github.com/docker/docker/issues/13914)
 
 luego, dentro de la imagen ejecutar:
 
