@@ -6,9 +6,30 @@ Las imágenes están versionadas en este mismo repositorio bajo la carpeta `dock
 * [arq2ag/ubuntu15.10-java8-maven-mongo3.2](https://hub.docker.com/r/arq2ag/ubuntu15.10-java8-maven-mongo3.2/): Imagen intermedia que está basada en la anterior y le agrega MongoDB 3.2
 * [arq2ag/mirar-para-cuidar](https://hub.docker.com/r/arq2ag/mirar-para-cuidar/): Imagen inicial con Ubuntu 15.10, Java (Oracle) 8 y Maven 3.
 
-
 Ejemplo: 
 
 sudo docker build -t my_mongodb .
 
 sudo docker run -name my_first_mdb_instance -i -t my_mongodb
+
+### Imagen de desarrollo
+
+#### Build
+
+```
+# root del repo
+cd docker/mirar-para-cuidar
+docker build -t arq2ag/mirar-para-cuidar --build-arg appversion=0.0.3 .
+```
+
+#### Ejecución
+
+```
+docker run -i -p 8080:8080 -t arq2ag/mirar-para-cuidar /bin/bash
+```
+
+luego, dentro de la imagen ejecutar:
+
+```
+java -jar /app-jar-with-dependencies.jar
+```
