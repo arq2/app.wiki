@@ -34,4 +34,5 @@ luego, dentro de la imagen ejecutar:
 
 ```
 java -jar /app-jar-with-dependencies.jar
+(in progress) java -javaagent:/path/a/newrelic/newrelic.jar -jar /app-jar-with-dependencies.jar
 ```
