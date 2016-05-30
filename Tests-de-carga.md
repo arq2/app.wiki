@@ -13,5 +13,6 @@ Un usuario busca shops (con paginación chica - 5 elementos), luego crea uno, y 
 
 #### Pasos para ejecutar
 
-1. `mvn gatling:execute -Dgatling.simulationClass=ar.edu.unq.arq2.api.CrearUnShopYAgregarPrecios`
-2. Abrir los resultados de gatling en el browser
+1. Levantar el server localmente: `heroku local`
+1. Correr gatling para esa simulación: `mvn gatling:execute -Dgatling.simulationClass=ar.edu.unq.arq2.api.CrearUnShopYAgregarPrecios`
+1. Abrir los resultados de gatling en el browse
