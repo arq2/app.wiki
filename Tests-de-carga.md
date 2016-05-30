@@ -1,0 +1,17 @@
+## Herramientas utilizadas
+
+* [Gatling](http://gatling.io/#/)
+* [Plugin de Gatling para Maven](http://gatling.io/docs/2.1.6/extensions/maven_plugin.html) - [proyecto de referencia](https://github.com/gatling/gatling-maven-plugin-demo)
+
+## Casos de prueba
+
+### Buscar shops, crear uno nuevo y agregar precios
+
+#### Descripción
+
+Un usuario busca shops (con paginación chica - 5 elementos), luego crea uno, y carga 4 precios a ese shop.
+
+#### Pasos para ejecutar
+
+1. `mvn gatling:execute -Dgatling.simulationClass=ar.edu.unq.arq2.api.CrearUnShopYAgregarPrecios`
+2. Abrir los resultados de gatling en el browser
