@@ -33,6 +33,7 @@ docker run -i -p 8080:8080 --net=host -t arq2ag/mirar-para-cuidar /bin/bash
 luego, dentro de la imagen ejecutar:
 
 ```
+mongod &
 java -jar /app-jar-with-dependencies.jar
 (in progress) java -javaagent:/path/a/newrelic/newrelic.jar -jar /app-jar-with-dependencies.jar
 ```
