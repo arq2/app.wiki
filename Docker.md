@@ -34,3 +34,7 @@ luego, dentro de la imagen ejecutar:
 
 * Para una sola instancia de MongoDB: `./docker-run.sh`
 * Para el Replica Set: `./docker-run-replica-set.sh`
+
+#### New Relic
+
+La aplicación cuando corre dentro de Docker, se reporta a New Relic con el nombre `arq2-app-docker`
