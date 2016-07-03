@@ -19,7 +19,7 @@ sudo docker run -name my_first_mdb_instance -i -t my_mongodb
 ```
 # root del repo
 cd docker/mirar-para-cuidar
-docker build -t arq2ag/mirar-para-cuidar --build-arg appversion=0.0.3 .
+docker build -t arq2ag/mirar-para-cuidar --build-arg appversion=0.0.6 .
 ```
 
 #### Ejecución
@@ -32,21 +32,5 @@ docker run -i -p 8080:8080 --net=host -t arq2ag/mirar-para-cuidar /bin/bash
 
 luego, dentro de la imagen ejecutar:
 
-```
-mongod & # para una instancia
-/etc/init.d/newrelic-sysmond start # new relic
-java -Dnewrelic.environment=test -javaagent:/newrelic.jar -jar /app-jar-with-dependencies.jar
-```
-
-### MongoDB con Replica Set
-
-```
-$ mkdir -p /data/db/rs0/mongo1/ && mkdir -p /data/db/rs0/mongo2/ && mkdir -p /data/db/rs0/mongo3/
-$ mongod --port 27017 --dbpath /data/db/rs0/mongo1/ --replSet rs0 --logpath /var/log/mongodb/mongo1.log &
-$ mongod --port 27018 --dbpath /data/db/rs0/mongo2/ --replSet rs0 --logpath /var/log/mongodb/mongo2.log &
-$ mongod --port 27019 --dbpath /data/db/rs0/mongo3/ --replSet rs0 --logpath /var/log/mongodb/mongo3.log &
-$ mongo --port 27017
-> rs.initiate({_id:"rs0", members: [{"_id":1, "host":"localhost:27017"}, {"_id":2, "host":"localhost:27018"}, {"_id":3, "host":"localhost:27019"}]})
-> exit
-```
-```
+* Para una sola instancia de MongoDB: `./docker-run.sh`
+* Para el Replica Set: `./docker-run-replica-set.sh`
