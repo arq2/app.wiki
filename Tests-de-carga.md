@@ -13,6 +13,12 @@ Hay un profile de Maven (llamado `loadtest`) específico para correr los tests d
 
 Un usuario busca shops (con paginación chica - 5 elementos), luego crea uno, y carga 4 precios a ese shop.
 
+Con estas acciones por usuario, el test continúa de la siguiente manera:
+
+- 10 usuarios se conectan inicialmente
+- durante 5 segundos se agregan 10 usuarios (período de ramp up)
+- cada 1 segundo, durante 15 segundos, se agregan de a 20 usuarios
+
 #### Pasos para ejecutar
 
 1. Asegurarse que el jar esté compilado en su última versión: `mvn clean package`
