@@ -34,6 +34,7 @@ luego, dentro de la imagen ejecutar:
 
 ```
 mongod & # para una instancia
+/etc/init.d/newrelic-sysmond start # new relic
 java -jar /app-jar-with-dependencies.jar
 (in progress) java -javaagent:/path/a/newrelic/newrelic.jar -jar /app-jar-with-dependencies.jar
 ```
