@@ -24,9 +24,8 @@ docker build -t arq2ag/mirar-para-cuidar --build-arg appversion=0.0.6 .
 
 #### Ejecución
 
-```
-docker run -i -p 8080:8080 --net=host -t arq2ag/mirar-para-cuidar /bin/bash
-```
+* Un solo CPU: `docker run -i --cpuset-cpus="0" -p 8080:8080 --net=host -t arq2ag/mirar-para-cuidar /bin/bash`
+* Dos CPUs: `docker run -i --cpuset-cpus="0-1" -p 8080:8080 --net=host -t arq2ag/mirar-para-cuidar /bin/bash`
 
 (lo de `--net=host` no es recomendado pero estamos teniendo este problema: https://github.com/docker/docker/issues/13914)
 
