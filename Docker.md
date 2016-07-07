@@ -12,28 +12,44 @@ sudo docker build -t my_mongodb .
 
 sudo docker run -name my_first_mdb_instance -i -t my_mongodb
 
-### Imagen de desarrollo
+### Imágenes de desarrollo
 
 #### Build
 
+##### Imagen de aplicación
 ```
 # root del repo
-cd docker/mirar-para-cuidar
-docker build -t arq2ag/mirar-para-cuidar --build-arg appversion=0.0.6 .
+cd docker/mirar-para-cuidar-app
+docker build -t arq2ag/mirar-para-cuidar-app --build-arg appversion=0.0.7 .
+```
+
+##### Imagen de MongoDB
+```
+# root del repo
+cd docker/mirar-para-cuidar-mongo
+docker build -t arq2ag/mirar-para-cuidar-mongo .
 ```
 
 #### Ejecución
 
-* Un solo CPU: `docker run -i --cpuset-cpus="0" -p 8080:8080 --net=host -t arq2ag/mirar-para-cuidar /bin/bash`
-* Dos CPUs: `docker run -i --cpuset-cpus="0-1" -p 8080:8080 --net=host -t arq2ag/mirar-para-cuidar /bin/bash`
+* Un solo CPU: `docker run -i --cpuset-cpus="0" -p 8080:8080 --net=host -t arq2ag/mirar-para-cuidar-app /bin/bash`
+* Dos CPUs: `docker run -i --cpuset-cpus="0-1" -p 8080:8080 --net=host -t arq2ag/mirar-para-cuidar-app /bin/bash`
 
 (lo de `--net=host` no es recomendado pero estamos teniendo este problema: https://github.com/docker/docker/issues/13914)
 
-luego, dentro de la imagen ejecutar:
+luego, dentro de cada imagen se pueden ejecutar los scripts para levantar los nodos:
 
-* Para una sola instancia de MongoDB: `./docker-run.sh`
-* Para el Replica Set: `./docker-run-replica-set.sh`
+* MongoDB:
+  * Standalone: `./mongo-run-standalone.sh`
+  * Réplica Master+Slave, nodo master: `./mongo-run-master-1.sh`
+  * Réplica Master+Slave, nodo slave: `./mongo-run-slave-1.sh`
+  * Réplica Master+2*Slave, nodo master: `./mongo-run-master-2.sh`
+  * Réplica Master+2*Slave, nodo slave: `./mongo-run-slave-2.sh`
+* Aplicación:
+  * Para conectarse al MongoDB standalone: `./app-run.sh`
+  * Para conectarse al MongoDB Master+Slave: `./app-run-rs1.sh`
+  * Para conectarse al MongoDB Master+2*Slave: `./app-run-rs2.sh`
 
 #### New Relic
 
-La aplicación cuando corre dentro de Docker, se reporta a New Relic con el nombre `arq2-app-docker`
+Los nodos cuando corren dentro de Docker, se reportan con el nombre de aplicación `arq2-app-docker`.
